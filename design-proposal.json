@@ -1,0 +1,13 @@
+{
+  "site": "byndfit",
+  "industry": "fitness-gym",
+  "style": { "primary": "#11 Dark Luxury", "supporting": [], "layout": ["#27 Bento Grid", "#64 Full-Bleed Image Design"], "interaction": ["#59 Kinetic Typography", "#72 Scroll-Triggered Animation Design"] },
+  "fonts": ["Saira"],
+  "palette": ["#0a0a0a", "#bfff70"],
+  "hero": "full-bleed crossfading training photos under bamboo roof, giant expanded-italic slogan bottom-left with lime CTA, kinetic facility ticker strip separated by the logo crown",
+  "sections": ["full-bleed hero with crown ticker", "5px-gap bento: statement tile + bamboo photos + hours tile", "three-way training switcher with big photo and class chips", "recovery hover-list that swaps a full-height photo", "pass board with plan tabs and price grid", "two photo rows drifting opposite ways on scroll", "visit split: map + photo + contact tiles", "compact one-row footer"],
+  "motifs": ["lime crown chevron from the logo used as ticker separator and active-tab marker"],
+  "components": ["CrownTicker", "TrainSwitcher", "RecoveryHoverList", "PassBoard", "DriftRows", "SplitHeading"],
+  "header": "sticky solid black bar, logo left, menu centre-right, lime Join button",
+  "footer": "single compact band on black, logo + links + contact + copyright"
+}

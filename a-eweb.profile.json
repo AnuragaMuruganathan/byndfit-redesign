@@ -1,0 +1,30 @@
+{
+  "site": "byndfit",
+  "originalUrl": "https://byndfit.co/",
+  "originalDomain": "byndfit.co",
+  "siteType": "single-page",
+  "industry": "fitness-gym",
+  "autoDeploy": false,
+  "homePageLocked": false,
+  "fonts": { "logoFont": "Saira (closest Google match to the BYND wordmark: heavy, expanded, italic)", "allowed": ["Saira"], "maxFamilies": 1 },
+  "colours": { "brand": ["#bfff70", "#d1ce3c"], "maxBrandColours": 2 },
+  "header": { "behaviour": "sticky", "navMinPx": 16 },
+  "layout": {
+    "maxSideMarginPx": 64, "maxSectionPaddingPx": 96, "maxFooterVh": 0.4,
+    "footerFitsWithLastSection": true, "sectionsFitOneScreen": "single-page", "exemptSelectors": []
+  },
+  "content": { "copy": "short", "allowEyebrows": false, "allowNumberLabels": false },
+  "motion": { "scrollAnimations": "rich", "allowPinnedSections": false, "allowCursorEffects": false, "heroVideoControls": false },
+  "images": { "allowGeneratedImages": false },
+  "design": {
+    "primary": "#11 Dark Luxury",
+    "supporting": [],
+    "layout": ["#27 Bento Grid", "#64 Full-Bleed Image Design"],
+    "interaction": ["#59 Kinetic Typography", "#72 Scroll-Triggered Animation Design"]
+  },
+  "notes": [
+    "User: spacing inside layouts no more than 5px between tiles; no play/pause buttons; no numbers on slideshows.",
+    "Header is sticky and solid black (not transparent) so it never overlays content; sections sit below it.",
+    "Content conflicts on the original: 10x pass validity says 6 months on home but 3 months on memberships; T&C lists 10 entrance at 3.5M vs 3.4M on price table."
+  ]
+}

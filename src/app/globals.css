@@ -1,26 +1,304 @@
 @import "tailwindcss";
 
+/* ---------- Brand tokens (from the original byndfit.co theme + logo) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0a0a0a;
+  --tile: #141414;
+  --tile-2: #1c1c1c;
+  --line: #2a2a2a;
+  --lime: #bfff70; /* site accent */
+  --crown: #d1ce3c; /* logo crown, used only in the logo motif */
+  --text: #f5f5f5;
+  --muted: #b4b4b4;
+
+  --header-h: 72px;
+  --seam: 5px; /* every gap between blocks, max 5px */
+  --pad: clamp(20px, 2.4vw, 36px); /* text padding inside a tile */
+  --edge: calc(var(--seam) + var(--pad)); /* header/footer content aligns with tile text */
+  --footer-h: 104px;
+  --nav-size: 17px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-tile: var(--tile);
+  --color-tile-2: var(--tile-2);
+  --color-line: var(--line);
+  --color-lime: var(--lime);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-saira), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
   }
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  font-stretch: 100%;
+  background: var(--bg);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--lime);
+  color: #000;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+/* ---------- Type ---------- */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+.display {
+  font-weight: 900;
+  font-style: italic;
+  font-stretch: 118%;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+.h2 {
+  font-size: clamp(34px, min(4.2vw, 7.4vh), 68px);
+}
+.lead {
+  font-size: clamp(16px, 1.15vw, 19px);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.split-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.split-line > span {
+  display: inline-block;
+  padding-right: 0.08em; /* keep italic overhang inside the clip */
+}
+
+/* ---------- Layout: sections edge to edge, 5px seams ---------- */
+section[id] {
+  scroll-margin-top: var(--header-h);
+}
+.frame {
+  position: relative;
+  overflow: clip;
+  padding: var(--seam) var(--seam) 0;
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--tile);
+  border-radius: 4px;
+  min-height: 0;
+  min-width: 0;
+}
+.tile-pad {
+  padding: var(--pad);
+}
+.seam-grid {
+  display: grid;
+  gap: var(--seam);
+}
+
+@media (min-width: 1024px) and (min-height: 640px) {
+  .frame {
+    height: calc(100svh - var(--header-h));
+  }
+  .frame > .seam-grid,
+  .frame > .fill {
+    height: 100%;
+  }
+  /* Last section + footer share one screen */
+  .frame-last {
+    height: calc(100svh - var(--header-h) - var(--footer-h));
+  }
+}
+
+/* Secondary details drop out on short laptop screens so sections still fit */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hide-short {
+    display: none !important;
+  }
+  .chip {
+    min-height: 30px;
+    font-size: 13.5px;
+    padding: 0 10px;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 821px) {
+  .chip.chip-lg {
+    min-height: clamp(36px, 4.6vh, 46px);
+    font-size: clamp(14.5px, 1.85vh, 17px);
+    padding: 0 14px;
+  }
+}
+
+/* ---------- Images ---------- */
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 16px;
+  font-stretch: 105%;
+  line-height: 1;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.25s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn .arrow {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+}
+.btn-lime {
+  background: var(--lime);
+  color: #000;
+}
+@media (hover: hover) {
+  .btn-lime:hover {
+    background: #fff;
+  }
+}
+/* Selected tab: stays lime under the pointer and after a tap */
+.btn-on,
+.btn-on:hover {
+  background: var(--lime);
+  color: #000;
+}
+.btn-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+@media (hover: hover) {
+  .btn-ghost:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: var(--tile-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---------- Hero entrance (CSS, so it runs before JavaScript) ---------- */
+@keyframes hero-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-fade {
+  animation: hero-fade 0.7s ease-out 0.55s both;
+}
+
+/* ---------- Ticker ---------- */
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker 38s linear infinite;
+}
+
+/* ---------- Reveal defaults: visible unless JS opts in ---------- */
+.js-motion [data-reveal] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .hero-rise,
+  .hero-fade {
+    animation: none;
+  }
+  .js-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
