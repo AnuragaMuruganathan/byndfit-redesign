@@ -45,3 +45,6 @@ next-env.d.ts
 /audit/shots-tmp/
 /audit/
 *.log
+
+.vercel
+.env*
